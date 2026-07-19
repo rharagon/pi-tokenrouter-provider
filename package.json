@@ -1,0 +1,37 @@
+{
+  "name": "pi-tokenrouter-provider",
+  "version": "0.1.0",
+  "description": "Pi extension + token-router fork that adds tokenrouter.com as a model provider for pi",
+  "license": "MIT",
+  "type": "module",
+  "keywords": [
+    "pi-package",
+    "tokenrouter",
+    "token-router",
+    "ai-gateway"
+  ],
+  "files": [
+    "src",
+    "scripts",
+    "agents",
+    "README.md",
+    "LICENSE"
+  ],
+  "pi": {
+    "extensions": [
+      "./src/index.ts"
+    ]
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-ai": "*",
+    "@earendil-works/pi-coding-agent": "*"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-ai": "^0.80.1",
+    "@earendil-works/pi-coding-agent": "^0.80.1",
+    "typescript": "^5.6.0"
+  }
+}
