@@ -2,8 +2,10 @@
 node_modules/
 package-lock.json
 *.log
+!tests/fixtures/*.log
 .env
 .env.local
 dist/
+__pycache__/
 node_modules/
 package-lock.json

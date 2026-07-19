@@ -1,4 +1,4 @@
-import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-agent";
+import { readStoredCredential, type ExtensionAPI, type ExtensionContext } from "@earendil-works/pi-coding-agent";
 import { loadModels } from "./models.js";
 import { loginTokenRouter, refreshTokenRouterToken } from "./login.js";
 import {
@@ -9,8 +9,22 @@ import {
 	tokenRouterUserAgent,
 } from "./token-router.js";
 
+function resolveApiKey(): string | undefined {
+	const envKey = process.env.TOKENROUTER_API_KEY?.trim();
+	if (envKey) return envKey;
+	try {
+		const stored = readStoredCredential("tokenrouter");
+		if (stored && "key" in stored && typeof stored.key === "string" && stored.key.trim().startsWith("sk-")) {
+			return stored.key.trim();
+		}
+	} catch {
+		// auth.json not accessible; fall back to env-only behaviour
+	}
+	return undefined;
+}
+
 export default async function (pi: ExtensionAPI) {
-	const initialApiKey = process.env.TOKENROUTER_API_KEY?.trim();
+	const initialApiKey = resolveApiKey();
 	const models = await loadModels(initialApiKey);
 
 	pi.registerProvider(PROVIDER_NAME, {
@@ -37,9 +51,9 @@ export default async function (pi: ExtensionAPI) {
 				console.log("TokenRouter refresh requires the interactive UI.");
 				return;
 			}
-			const apiKey = process.env.TOKENROUTER_API_KEY?.trim();
+			const apiKey = resolveApiKey();
 			if (!apiKey) {
-				ctx.ui.notify("No TOKENROUTER_API_KEY set. Run /login tokenrouter first.", "error");
+				ctx.ui.notify("No TOKENROUTER_API_KEY found in env or auth.json. Run /login tokenrouter first.", "error");
 				return;
 			}
 			ctx.ui.notify("Refreshing TokenRouter model list...", "info");
