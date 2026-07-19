@@ -4,8 +4,19 @@
   "description": "Pi extension + token-router fork that adds tokenrouter.com as a model provider for pi",
   "license": "MIT",
   "type": "module",
+  "author": "Ricardo Hidalgo Aragón <rharagon@yahoo.com>",
+  "homepage": "https://github.com/rharagon/pi-tokenrouter-provider#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rharagon/pi-tokenrouter-provider.git"
+  },
+  "bugs": {
+    "url": "https://github.com/rharagon/pi-tokenrouter-provider/issues"
+  },
   "keywords": [
     "pi-package",
+    "pi",
+    "pi-coding-agent",
     "tokenrouter",
     "token-router",
     "ai-gateway"
@@ -13,17 +24,24 @@
   "files": [
     "src",
     "scripts",
-    "agents",
+    "skills",
     "README.md",
     "LICENSE"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "pi": {
     "extensions": [
       "./src/index.ts"
+    ],
+    "skills": [
+      "./skills"
     ]
   },
   "scripts": {
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run typecheck"
   },
   "peerDependencies": {
     "@earendil-works/pi-ai": "*",

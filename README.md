@@ -6,11 +6,19 @@ It keeps the original lossless local line-routing Python router (`scripts/router
 
 ## Installation
 
+From npm (appears in the [Pi package gallery](https://pi.dev/packages)):
+
 ```bash
-pi install git:github.com/<your-username>/pi-tokenrouter-provider
+pi install npm:pi-tokenrouter-provider
 ```
 
-or with a local path for development:
+From GitHub:
+
+```bash
+pi install git:github.com/rharagon/pi-tokenrouter-provider
+```
+
+Or with a local path for development:
 
 ```bash
 pi -e ./pi-tokenrouter-provider
@@ -56,9 +64,15 @@ pi --provider tokenrouter --model gpt-4o
 
 Model discovery runs at startup and is cached. If the catalog is unreachable, the cached list is used as a fallback.
 
+Refresh the model list:
+
+```
+/tokenrouter-refresh
+```
+
 ## Original token-router
 
-The router still works as a standalone Python tool. See `scripts/router.py` and the original docs in `docs/token-router/`.
+The router still works as a standalone Python tool. See `scripts/router.py` and the original docs in `docs/token-router/`. A Pi skill is also included under `skills/token-router/`.
 
 ## License
 
